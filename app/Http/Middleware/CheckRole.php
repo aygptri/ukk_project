@@ -22,14 +22,12 @@ class CheckRole
 
         $user = Auth::user();
         
-        // CEK MENGGUNAKAN SPATIE hasRole
         foreach ($roles as $role) {
             if ($user->hasRole($role)) {
                 return $next($request);
             }
         }
 
-        // Jika tidak punya akses, redirect ke halaman yang sesuai
         if ($user->hasRole('admin')) {
             return redirect('/admin/peminjaman')->with('error', 'Anda tidak memiliki akses ke halaman tersebut.');
         } elseif ($user->hasRole('petugas')) {

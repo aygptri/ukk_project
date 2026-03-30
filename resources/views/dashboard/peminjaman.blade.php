@@ -32,7 +32,7 @@
 
                 <div class="mb-3">
                     <label>Kategori</label>
-                    <select name="kategori_id" id="kategori" class="form-control" required>
+                    <select name="kategori_id" id="kategori" class="form-control" required  value="{{ old('kategori_id') }}">
                         <option value="">-- Pilih Kategori --</option>
                         @foreach($kategori as $k)
                             <option value="{{ $k->id }}">{{ $k->nama_kategori }}</option>
@@ -43,7 +43,7 @@
 
                 <div class="mb-3">
                     <label>Alat</label>
-                    <select name="alat_id" id="alat" class="form-control" required>
+                    <select name="alat_id" id="alat" class="form-control" required  value="{{ old('alat_id') }}">
                         <option value="">-- Pilih Alat --</option>
                     </select>
                 </div>
@@ -51,17 +51,17 @@
                 <div class="mb-3">
                     <label>Jumlah Pinjam</label>
                     <input type="number" name="req_stok" class="form-control"
-                        min="1" required>
+                        min="1" required value="{{ old('req_stok') }}">
                 </div>
 
                 <div class="mb-3">
                     <label>Tanggal pinjam</label>
-                    <input type="date" name="tanggal_pinjam" class="form-control" required>
+                    <input type="date" name="tanggal_pinjam" class="form-control" required value="{{ old('tanggal_pinjam') }}">
                 </div>
                 
                 <div class="mb-3">
                     <label>Tanggal Rencana Kembali</label>
-                    <input type="date" name="tanggal_rencana_kembali" class="form-control" required>
+                    <input type="date" name="tanggal_rencana_kembali" class="form-control" required value="{{ old('tanggal_rencana_kembali') }}">
                 </div>
 
                 <button class="btn btn-primary">

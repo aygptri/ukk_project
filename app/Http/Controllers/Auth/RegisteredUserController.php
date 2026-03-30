@@ -35,7 +35,14 @@ class RegisteredUserController extends Controller
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
                 'jenis_peminjam' => 'required|in:guru,siswa,umum',
 
-        ]);
+        ], [
+            'name.required' => 'Nama wajib diisi.',
+            'email.required' => 'Email wajib diisi.',
+            'password.required' => 'Password wajib diisi.',
+            'password.confirmed' => 'Konfirmasi password tidak cocok.',
+            'unique' => 'Email sudah terdaftar.',
+        ]
+        );
 
                 $user = User::create([
             'name' => $request->name,

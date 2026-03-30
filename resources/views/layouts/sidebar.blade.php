@@ -100,10 +100,7 @@
                         <a href="{{ route('admin.manajamenuser') }}" class="submenu-link">Manajamen user</a>
                         
                     </li>
-                    <li class="submenu-item  ">
-                        <a href="{{ route('admin.user') }}" class="submenu-link">tambah user</a>
-                        
-                    </li>
+                   
                     
                     <li class="submenu-item  ">
                         <a href="{{ route('admin.alat') }}" class="submenu-link">Alat</a>

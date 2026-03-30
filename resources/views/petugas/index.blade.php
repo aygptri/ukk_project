@@ -110,6 +110,7 @@
             @endforeach
             </tbody>
         </table>
+        {{ $pantauan->links() }}
 
     </div>
 </div>

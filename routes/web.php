@@ -33,8 +33,8 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
     Route::get('/admin/edit/edituser/{user}', [UserController::class, 'edit'])->name('admin.user.edit');
     Route::put('/admin/edit/edituser/{user}', [UserController::class, 'update'])->name('admin.user.update');
-    Route::get('admin/manajamenuser', [UserController::class, 'tampil'])->name('admin.manajamenuser');
-    Route::get('admin/user', [UserController::class, 'index'])->name('admin.user');
+    Route::get('admin/manajamenuser', [UserController::class, 'index'])->name('admin.manajamenuser');
+    Route::get('admin/user', [UserController::class, 'create'])->name('admin.user.create');
     Route::post('admin/user', [UserController::class, 'store'])->name('admin.user.store');
     Route::delete('/admin/manajamenuser/{user}', [UserController::class, 'destroy'])->name('admin.manajamen.destroy');
     

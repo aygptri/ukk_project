@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Barryvdh\DomPDF\Facade\Pdf;
+use App\Models\LogAktivitas;
 
 class PantauanController extends Controller
 {
@@ -35,7 +36,7 @@ class PantauanController extends Controller
             ]);
         }
 
-        $pantauan = $query->orderByDesc('data_peminjaman.id')->get();
+        $pantauan = $query->orderByDesc('data_peminjaman.id')->paginate(10)->withQueryString();
 
         $users = DB::table('users')->orderBy('name')->get();
 
@@ -90,7 +91,27 @@ class PantauanController extends Controller
                     'status' => $request->status,
                     'updated_at' => now()
                 ]);
+
+               $statusBaru = $request->status;
+
+                $aksiMap = [
+                    'disetujui' => 'Setujui',
+                    'ditolak'   => 'Tolak',
+                    'dipinjam'  => 'Dipinjam',
+                ];
+
+                if (isset($aksiMap[$statusBaru])) {
+                   LogAktivitas::create([
+                        'user_id'   => auth()->id(),
+                        'aksi'      => $aksiMap[$statusBaru],
+                        'tabel'     => 'data_peminjaman',
+                        'data_id'   => $id,
+                        'deskripsi' => 'Mengubah status peminjaman menjadi ' . $statusBaru
+                    ]);
+                }
         });
+
+
 
         return back()->with('success','Status peminjaman berhasil diperbarui');
     }

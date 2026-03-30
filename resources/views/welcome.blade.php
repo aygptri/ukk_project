@@ -148,6 +148,15 @@
 
                     <div class="col-md-7">
                         <div class="p-4 p-lg-5">
+                            @if ($errors->any())
+                                <div class="alert alert-danger">
+                                    <ul class="mb-0">
+                                        @foreach ($errors->all() as $error)
+                                            <li>{{ $error }}</li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            @endif
 
                             <h4 class="fw-bold mb-3 text-center">
                                 Login Akun
@@ -158,9 +167,10 @@
 
                                 <div class="mb-3">
                                     <input type="email" name="email"
-                                           class="form-control"
-                                           placeholder="Email"
-                                           required>
+                                            class="form-control"
+                                            placeholder="Email"
+                                            value="{{ old('email') }}"
+                                            required>
                                 </div>
 
                                 <div class="mb-3">

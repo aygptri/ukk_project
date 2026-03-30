@@ -23,7 +23,7 @@ class AlatController extends Controller
                
             )
             ->orderBy('alat.nama_alat')
-            ->get();
+            ->paginate(10)->withQueryString();
 
         return view('admin.alat.index', compact('alat'));
     }
@@ -41,10 +41,18 @@ class AlatController extends Controller
     {
         $request->validate([
             'kategori_id' => 'required|exists:kategori,id',
-            'kode_alat'   => 'required|unique:alat,kode_alat',
-            'nama_alat'   => 'required',
+            'kode_alat'   => 'required|unique:alat,kode_alat|integer',
+            'nama_alat'   => 'required|unique:alat,nama_alat',
             'stok'        => 'required|integer',
-        ]);
+        ],
+        [
+            'kategori_id.exists' => 'Kategori tidak valid',
+            'kode_alat.unique'   => 'Kode alat sudah digunakan',
+            'nama_alat.unique'   => 'Nama alat sudah ada',
+            'kode_alat.integer'  => 'Kode alat harus berupa angka',
+        ]
+
+        );
 
         DB::table('alat')->insert([
             'kategori_id' => $request->kategori_id,
@@ -65,7 +73,7 @@ class AlatController extends Controller
             'deskripsi' => 'Menambahkan alat ' . $request->nama_alat
         ]);
 
-        return redirect()->route('admin.alat');
+        return redirect()->route('admin.alat')->with('success','Data alat berhasil ditambahkan');
     }
 
 

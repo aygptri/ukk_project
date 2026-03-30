@@ -35,7 +35,8 @@ class DataPeminjamanController extends Controller
             )
             ->where('data_peminjaman.user_id', auth()->id())
             ->orderByDesc('data_peminjaman.id')
-            ->get();
+              ->paginate(10);
+            
 
        
         $data_pengembalian = DB::table('data_pengembalian')
@@ -88,8 +89,6 @@ class DataPeminjamanController extends Controller
         ));
     }
 
-
-
         public function dashboard_peminjaman()
     {
         $data_peminjaman = DB::table('data_peminjaman')
@@ -108,7 +107,8 @@ class DataPeminjamanController extends Controller
             )
             ->where('data_peminjaman.user_id', auth()->id())
             ->orderByDesc('data_peminjaman.id')
-            ->get(); 
+            ->paginate(10);
+       
 
         $kategori = Kategori::orderBy('nama_kategori')->get();
         $alat = Alat::where('stok', '>', 0)->orderBy('nama_alat')->get();
@@ -129,8 +129,6 @@ class DataPeminjamanController extends Controller
     }
 
 
-
-    
         public function index()
     {
         $data_peminjaman = DB::table('data_peminjaman')
@@ -151,12 +149,11 @@ class DataPeminjamanController extends Controller
             )
             ->orderByDesc('data_peminjaman.id')
             ->limit(50)
-            ->get();
+            ->paginate(10);
+            
 
         return view('admin.peminjaman.index', compact('data_peminjaman'));
     }
-
-
 
             public function store(Request $request)
     {
@@ -205,6 +202,14 @@ class DataPeminjamanController extends Controller
 
             $peminjamanId = DB::getPdo()->lastInsertId();
         });
+
+        LogAktivitas::create([
+            'user_id'   => Auth::id(),
+            'aksi'      => 'Ajukan',
+            'tabel'     => 'data_peminjaman',
+            'data_id'   => $peminjamanId,
+            'deskripsi' => 'Mengajukan peminjaman alat ID '.$request->alat_id
+        ]);
 
         return redirect()->route('dashboard')
             ->with('success', 'Peminjaman berhasil diajukan');

@@ -34,13 +34,12 @@
                                     @endif
                                 </td>
                                 <td>
-                                    <form action="{{ route('admin.pengembalian.destroy',$d->id) }}" 
-                                        method="POST"
-                                        onsubmit="return confirm('Hapus data pengembalian ini?')">
+                                    <form action="{{ route('admin.pengembalian.destroy',$d->id) }}" method="POST" class="form-hapus">
                                         @csrf
                                         @method('DELETE')
                                         <button class="btn btn-sm btn-danger">Hapus</button>
                                     </form>
+
                                 </td>
                             </tr>
                             @empty
@@ -53,7 +52,30 @@
                     </tbody>
 
                 </table>
+                {{ $data_pengembalian->links() }}
              </div>
         </div>
     </div>
+    <script>
+document.querySelectorAll('.form-hapus').forEach(form => {
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        Swal.fire({
+            title: 'Yakin hapus?',
+            text: "Data tidak bisa dikembalikan!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Ya, hapus!',
+            cancelButtonText: 'Batal'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                form.submit();
+            }
+        });
+    });
+});
+</script>
 @endsection

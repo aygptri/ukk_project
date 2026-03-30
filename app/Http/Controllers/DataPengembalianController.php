@@ -46,7 +46,7 @@ class DataPengembalianController extends Controller
                 'data_pengembalian.denda'
             )
             ->orderByDesc('data_pengembalian.id')
-            ->get();
+            ->paginate(10)->withQueryString();
 
         return view('admin.pengembalian.index', compact('data_pengembalian'));
     }
@@ -103,7 +103,7 @@ class DataPengembalianController extends Controller
 
             LogAktivitas::create([
             'user_id'   => Auth::id(),
-            'aksi'      => 'Ajukan',
+            'aksi'      => 'Kembalikan',
             'tabel'     => 'data_pengembalian',
             'data_id'   => $pengembalianId,
             'deskripsi' => 'Mengajukan pengembalian alat'
@@ -115,25 +115,44 @@ class DataPengembalianController extends Controller
     }
 
 
-        public function destroy($id)
+            public function destroy($id)
     {
         DB::transaction(function () use ($id) {
 
             $pengembalian = DB::table('data_pengembalian')
                 ->where('id', $id)
+                ->lockForUpdate()
                 ->first();
 
-          
+            if (!$pengembalian) {
+                abort(404);
+            }
 
             $peminjaman = DB::table('data_peminjaman')
                 ->where('id', $pengembalian->peminjaman_id)
                 ->lockForUpdate()
                 ->first();
 
+            if (!$peminjaman) {
+                throw new \Exception('Data peminjaman tidak ditemukan');
+            }
+
+            $alat = DB::table('alat')
+                ->where('id', $peminjaman->alat_id)
+                ->lockForUpdate()
+                ->first();
+
+        
+            if ($alat->stok < $peminjaman->req_stok) {
+                throw new \Exception('Stok tidak cukup untuk rollback pengembalian');
+            }
+
+        
             DB::table('alat')
                 ->where('id', $peminjaman->alat_id)
                 ->decrement('stok', $peminjaman->req_stok);
 
+      
             DB::table('data_peminjaman')
                 ->where('id', $peminjaman->id)
                 ->update([
@@ -141,6 +160,7 @@ class DataPengembalianController extends Controller
                     'updated_at' => now()
                 ]);
 
+         
             DB::table('data_pengembalian')
                 ->where('id', $id)
                 ->delete();
@@ -151,13 +171,10 @@ class DataPengembalianController extends Controller
             'aksi'      => 'Hapus',
             'tabel'     => 'data_pengembalian',
             'data_id'   => $id,
-            'deskripsi' => 'Menghapus data pengembalian dan mengembalikan stok'
+            'deskripsi' => 'Menghapus data pengembalian dan rollback stok'
         ]);
 
-        return back()->with('success', 'Data pengembalian berhasil dihapus & data dikembalikan');
+        return back()->with('success', 'Data pengembalian berhasil dihapus & status dikembalikan');
     }
-
-
-
 
 }

@@ -24,18 +24,34 @@
                                 <td>{{ $loop->iteration }}</td>
                                 <td>{{ $item->user->name ?? '-' }}</td>
                                 <td>
-                                    @if ($item->aksi === 'Tambah')
-                                        <span class="badge bg-success">Tambah</span>
-                                    @elseif ($item->aksi === 'Edit')
-                                        <span class="badge bg-warning text-dark">Edit</span>
-                                    @elseif ($item->aksi === 'Hapus')
-                                        <span class="badge bg-danger">Hapus</span>
-                                    @elseif ($item->aksi === 'Ajukan')
-                                        <span class="badge bg-primary">Ajukan</span>
-                                    @else
-                                        <span class="badge bg-secondary">{{ $item->aksi }}</span>
-                                    @endif
-                                </td>
+                                        @if ($item->aksi === 'Tambah')
+                                            <span class="badge bg-success">Tambah</span>
+
+                                        @elseif ($item->aksi === 'Edit')
+                                            <span class="badge bg-warning text-dark">Edit</span>
+
+                                        @elseif ($item->aksi === 'Hapus')
+                                            <span class="badge bg-danger">Hapus</span>
+
+                                        @elseif ($item->aksi === 'Ajukan')
+                                            <span class="badge bg-primary">Ajukan</span>
+
+                                        @elseif ($item->aksi === 'Setujui')
+                                            <span class="badge bg-info text-dark">Setujui</span>
+
+                                        @elseif ($item->aksi === 'Tolak')
+                                            <span class="badge bg-danger">Tolak</span>
+
+                                        @elseif ($item->aksi === 'Dipinjam')
+                                            <span class="badge bg-warning text-dark">Dipinjam</span>
+
+                                        @elseif ($item->aksi === 'Dikembalikan')
+                                            <span class="badge bg-success">Dikembalikan</span>
+
+                                        @else
+                                            <span class="badge bg-secondary">{{ $item->aksi }}</span>
+                                        @endif
+                                    </td>
                                 <td>{{ $item->tabel }}</td>
                                 <td>{{ $item->deskripsi }}</td>
                                 <td>
@@ -55,6 +71,7 @@
                         @endforelse
                     </tbody>
                 </table>
+                {{ $log->links() }}
             </div>
         </div>
     </div>

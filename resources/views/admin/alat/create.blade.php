@@ -8,6 +8,16 @@
 <div class="page-content">
     <div class="card">
         <div class="card-body">
+            @if ($errors->any())
+         <div class="card-body">
+             <div class="alert alert-danger">
+                 <ul class="mb-0">
+                     @foreach ($errors->all() as $error)
+                         <li>{{ $error }}</li>
+                     @endforeach
+                 </ul>
+             </div>
+         @endif
             <form action="{{ route('admin.alat.store') }}" method="POST">
                 @csrf
 
@@ -23,17 +33,17 @@
 
                 <div class="mb-3">
                     <label>Kode Alat</label>
-                    <input type="text" name="kode_alat" class="form-control" required>
+                    <input type="text" name="kode_alat" class="form-control" required  value="{{ old('kode_alat') }}">
                 </div>
 
                 <div class="mb-3">
                     <label>Nama Alat</label>
-                    <input type="text" name="nama_alat" class="form-control" required>
+                    <input type="text" name="nama_alat" class="form-control" required value="{{ old('nama_alat') }}">
                 </div>
 
                 <div class="mb-3">
                     <label>Stok Total</label>
-                    <input type="number" name="stok" class="form-control" required>
+                    <input type="number" name="stok" class="form-control" required value="{{ old('stok') }}">
                 </div>
 
                 <button class="btn btn-primary">Simpan</button>

@@ -64,20 +64,13 @@
                     @enderror
                 </div>
 
-                <div class="mb-3 form-check">
-                    <input type="checkbox" class="form-check-input" name="remember">
-                    <label class="form-check-label">Remember me</label>
-                </div>
+               
 
                 <button class="btn btn-primary w-100">
                     Login
                 </button>
 
-                <div class="text-center mt-3">
-                    <a href="{{ route('password.request') }}" class="small text-decoration-none">
-                        Lupa password?
-                    </a>
-                </div>
+                
             </form>
         </div>
 

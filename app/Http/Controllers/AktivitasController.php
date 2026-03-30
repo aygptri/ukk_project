@@ -10,7 +10,7 @@ class AktivitasController extends Controller
     {
         $log = LogAktivitas::with('user')
             ->orderBy('created_at', 'desc')
-            ->get();
+            ->paginate(10)->withQueryString();
 
         return view('admin.aktivitas.index', compact('log'));
     }

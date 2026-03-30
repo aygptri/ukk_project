@@ -13,21 +13,22 @@ use Spatie\Permission\Models\Role;
 
 class UserController extends Controller
 {
-    public function index()
-    {
-        return view('admin.user');
-    }
+    
 
-    public function tampil()
+    public function index()
     {
                 $users = User::with('roles')
             ->select('id','name','email','jenis_peminjam','is_protected')
             ->latest()
-            ->limit(50)
-            ->get();
+               ->paginate(10);
 
 
-        return view('admin.manajamenuser', compact('users'));
+        return view('admin.user.index', compact('users'));
+    }
+
+    public function create()
+    {
+        return view('admin.user.create');
     }
 
         public function store(Request $request)
@@ -82,12 +83,12 @@ class UserController extends Controller
         
         public function update(Request $request, User $user)
     {
-        if ($user->is_protected && !Auth::user()->is_protected) {
-            return back()->with(
-                'error',
-                'Data Super Admin tidak bisa diubah'
-            );
-        }
+        if ($user->is_protected) {
+                return back()->with(
+                    'error',
+                    'Super Admin tidak dapat diubah'
+                );
+            }
 
         $data = $request->validate([
             'name'     => 'required|string',
@@ -116,7 +117,7 @@ class UserController extends Controller
         ]);
 
         return redirect()->route('admin.manajamenuser')
-            ->with('success','User updated');
+            ->with('success','User berhasil diupdate');
     }
 
 

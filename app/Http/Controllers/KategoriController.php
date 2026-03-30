@@ -14,7 +14,7 @@ class KategoriController extends Controller
     {
         $kategori = DB::table('kategori')
             ->orderBy('nama_kategori')
-            ->get();
+            ->paginate(10)->withQueryString();
 
         return view('admin.kategori.index', compact('kategori'));
     }
@@ -28,8 +28,15 @@ class KategoriController extends Controller
         public function store(Request $request)
     {
         $request->validate([
-            'nama_kategori' => 'required|max:100'
-        ]);
+            'nama_kategori' => 'required|max:100|unique:kategori,nama_kategori',
+            'keterangan' => 'required|max:255|unique:kategori,keterangan',
+        ],
+        [
+            'nama_kategori.unique' => 'Nama kategori sudah ada',
+            'keterangan.unique' => 'Keterangan sudah digunakan',
+        ]
+
+        );
 
         DB::table('kategori')->insert([
             'nama_kategori' => $request->nama_kategori,
@@ -81,7 +88,8 @@ class KategoriController extends Controller
             'deskripsi' => 'Mengedit kategori ' . $request->nama_kategori
         ]);
 
-        return redirect()->route('admin.kategori');
+        return redirect()->route('admin.kategori')
+            ->with('success', 'Kategori berhasil diupdate');
     }
 
 
